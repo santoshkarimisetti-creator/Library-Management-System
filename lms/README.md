@@ -76,14 +76,19 @@ Apply database migrations:
 python manage.py migrate
 ```
 
-### **Step 4: Create Superuser Account**
+### **Step 4: Create Test Users**
 
-Create an admin account to access the admin panel:
+Create test accounts for development:
+```bash
+python manage.py create_test_users
+```
+
+This creates an admin account and 3 sample student accounts.
+
+**Alternative: Create a custom superuser:**
 ```bash
 python manage.py createsuperuser
 ```
-
-Follow the prompts to create your admin credentials.
 
 ### **Step 5: Run the Development Server**
 
@@ -104,15 +109,20 @@ The application will be available at: **http://127.0.0.1:8000/**
 4. **Student Login:** http://127.0.0.1:8000/studentlogin
 5. **Student Registration:** http://127.0.0.1:8000/studentsignup
 
-### **Demo Accounts (Pre-configured):**
+### **Setting Up Test Accounts:**
 
-**Admin Account:**
-- Username: `superadmin`
-- Password: `admin123`
+After cloning the repository, the database will be empty. You can create test accounts for development:
 
-**Student Account:**
-- Username: `testStudent`
-- Password: `test123`
+```bash
+# Create test users (admin + 3 students)
+python manage.py create_test_users
+```
+
+This will create:
+- **Admin:** username: `admin`, password: `admin123`
+- **Students:** `john/john123`, `jane/jane123`, `bob/bob123`
+
+**Note:** The database file (`db.sqlite3`) is gitignored, so your local data won't be pushed to the repository.
 
 ### **Admin Features:**
 
@@ -146,7 +156,9 @@ The application will be available at: **http://127.0.0.1:8000/**
 librarymanagement/lms/
 ├── manage.py                 # Django management script
 ├── requirements.txt          # Python dependencies
-├── db.sqlite3               # SQLite database file
+├── db.sqlite3               # SQLite database (gitignored)
+├── .gitignore               # Git ignore rules
+├── .gitattributes           # Git line ending configuration
 ├── librarymanagement/       # Main project directory
 │   ├── settings.py          # Django settings
 │   ├── urls.py              # Main URL configuration
@@ -156,7 +168,11 @@ librarymanagement/lms/
 │   ├── views.py             # View functions
 │   ├── forms.py             # Django forms
 │   ├── admin.py             # Admin configuration
-│   └── migrations/          # Database migrations
+│   ├── migrations/          # Database migrations
+│   └── management/          # Custom management commands
+│       └── commands/
+│           ├── create_test_users.py   # Create test accounts
+│           └── clear_users.py         # Clear all users
 ├── templates/               # HTML templates
 │   └── library/             # App-specific templates
 ├── static/                  # Static files (CSS, JS, Images)
@@ -233,9 +249,28 @@ If you encounter any issues:
 ## 📝 Development Notes
 
 - The project uses SQLite for development (easy setup)
+- Database file is gitignored to prevent pushing sensitive data
+- Use `python manage.py create_test_users` to create test accounts locally
+- Use `python manage.py clear_users` to remove all users before pushing
 - Can be configured for MySQL/PostgreSQL in production
 - Django Debug mode is enabled (disable in production)
 - Static files served by Django dev server (use web server in production)
+
+## 🗃️ Custom Management Commands
+
+This project includes custom Django management commands for easier development:
+
+### **Create Test Users**
+```bash
+python manage.py create_test_users
+```
+Creates an admin account and 3 sample student accounts for local testing.
+
+### **Clear All Users**
+```bash
+python manage.py clear_users
+```
+Removes all users, students, and issued books from the database (useful before pushing to Git).
 
 ---
 
